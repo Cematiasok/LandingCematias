@@ -1,0 +1,537 @@
+---
+import '../styles/global.css';
+
+const codeSnippet = `import { OpenAI } from 'agent-sdk';
+import { Database } from 'maintree-db';
+
+// Initialize CMMS Predictive Agent
+const agent = new MaintreeAgent({
+  llm: new OpenAI({ model: 'gpt-4o' }),
+  db: Database.connect(),
+  threshold: 0.85
+});
+
+// Process industrial telemetry anomaly
+agent.on('anomaly_detected', async (log) => {
+  const report = await agent.analyze(log);
+  
+  await agent.dispatchWorkOrder({
+    assetId: log.machineId,
+    priority: report.severity,
+    instructions: report.steps
+  });
+  console.log(\`[SYS] Order Dispatched for Asset #\${log.machineId}\`);
+});`;
+
+// Array de proyectos de GitHub - Fácilmente editable para futuras iteraciones
+const githubProjects = [
+  {
+    name: "maintree-core",
+    description: "Core del CMMS industrial en la nube. API multi-tenant construida con Java (Spring Boot) y SQL para gestión de activos y mantenimiento.",
+    stars: 124,
+    forks: 19,
+    language: "Java",
+    langColor: "bg-orange-500",
+    url: "https://github.com/hvmd/maintree-core"
+  },
+  {
+    name: "hvmd-ai-agents",
+    description: "Framework en Python para agentes autónomos B2B. Clasifica y asigna incidentes industriales conectando con LLMs y Vector DBs.",
+    stars: 98,
+    forks: 12,
+    language: "Python",
+    langColor: "bg-blue-500",
+    url: "https://github.com/hvmd/hvmd-ai-agents"
+  },
+  {
+    name: "fleet-manager",
+    description: "Plataforma de logística y trazabilidad de transporte en tiempo real, estructurada con PHP Vanilla y base de datos MongoDB.",
+    stars: 76,
+    forks: 8,
+    language: "PHP",
+    langColor: "bg-indigo-500",
+    url: "https://github.com/hvmd/fleet-manager"
+  }
+];
+
+// Tecnologías del stack con colorización y animación
+const techStack = [
+  { name: "Java (Spring Boot)", color: "text-orange-500 border-orange-950/50 hover:border-orange-500" },
+  { name: "JavaScript", color: "text-yellow-400 border-yellow-900/50 hover:border-yellow-400" },
+  { name: "PHP (Vanilla)", color: "text-indigo-400 border-indigo-900/50 hover:border-indigo-400" },
+  { name: "C#", color: "text-purple-400 border-purple-900/50 hover:border-purple-400" },
+  { name: "Python", color: "text-blue-400 border-blue-900/50 hover:border-blue-400" },
+  { name: "Astro", color: "text-orange-400 border-orange-900/50 hover:border-orange-400" },
+  { name: "Tailwind CSS", color: "text-cyan-400 border-cyan-900/50 hover:border-cyan-400" },
+  { name: "SQL", color: "text-sky-400 border-sky-900/50 hover:border-sky-400" },
+  { name: "MongoDB", color: "text-emerald-400 border-emerald-900/50 hover:border-emerald-400" }
+];
+
+// Array de servicios ofrecidos
+const services = [
+  {
+    id: "saas",
+    cmd: "run --saas-platform",
+    title: "SaaS & PRODUCTOS MULTI-TENANT",
+    shortDesc: "Diseño y desarrollo de plataformas de software como servicio preparadas para escalar a miles de usuarios.",
+    techs: ["Next.js/Astro", "Node.js/Spring Boot", "PostgreSQL/Redis", "Stripe API", "Auth0/JWT"],
+    features: [
+      "Arquitectura Multi-tenant aislada y segura.",
+      "Suscripciones y cobros recurrentes integrados (Stripe).",
+      "Paneles de administración con métricas e informes en tiempo real.",
+      "API REST/GraphQL documentada y lista para integraciones externas."
+    ],
+    status: "ACTIVE",
+    codeOutput: `[SYS] Initializing SaaS bootstrap...
+[SYS] Database: Connected (PostgreSQL pool)
+[SYS] Auth: Configured (OAuth2 + Session JWT)
+[SYS] Payments: Stripe Webhook active.
+[OK] SaaS Platform Engine is ready for development.`
+  },
+  {
+    id: "custom",
+    cmd: "run --custom-software",
+    title: "DESARROLLO A MEDIDA / AUTOMATIZACIÓN",
+    shortDesc: "Sistemas web diseñados específicamente para resolver ineficiencias logísticas, de mantenimiento u operativas en tu negocio.",
+    techs: ["Java/Spring Boot", "Python (AI Agents)", "SQL/MongoDB", "Docker/AWS"],
+    features: [
+      "Reemplazo total de planillas Excel y procesos manuales.",
+      "Integración de agentes de IA para clasificar reportes o automatizar tareas.",
+      "Conexión con hardware, sensores industriales (IoT) o sistemas ERP/CRM existentes.",
+      "Optimización de tiempos muertos y análisis predictivo."
+    ],
+    status: "READY",
+    codeOutput: `[SYS] Loading business logic rules...
+[SYS] Agents: AI telemetry processing active.
+[SYS] API Sync: ERP/CRM connected via webhook.
+[SYS] Jobs: Automatic work orders scheduler enabled.
+[OK] Custom Engine loaded. All systems nominal.`
+  },
+  {
+    id: "landings",
+    cmd: "run --marketing-landings",
+    title: "LANDINGS & WEBS DE ALTA CONVERSIÓN",
+    shortDesc: "Sitios web ultrarrápidos diseñados para captar leads y posicionar tu marca con rendimiento impecable.",
+    techs: ["Astro", "Tailwind CSS", "Vite", "SEO Opt", "Cloudflare Pages"],
+    features: [
+      "Puntuación perfecta de 100/100 en Google Lighthouse (Core Web Vitals).",
+      "Estructura SEO optimizada semánticamente para búsquedas de google.",
+      "Diseño adaptable (responsive) con estética moderna, limpia y premium.",
+      "Integración directa con herramientas de analítica y CRM (Hubspot, etc.)."
+    ],
+    status: "STABLE",
+    codeOutput: `[SYS] Building static distribution bundle...
+[SYS] Lighthouse Audit: 100 Performance | 100 SEO
+[SYS] CDN Deployment: Cloudflare Edge (Global)
+[SYS] Assets: Responsive WebP/AVIF generation complete.
+[OK] Production deployment succeeded.`
+  }
+];
+---
+
+<html lang="es" class="bg-brand-dark text-gray-300 antialiased font-sans scroll-smooth overflow-hidden">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>[hvmd.dev] - Arquitectura de Software & IA</title>
+		
+		<!-- Google Fonts: VT323 para estética pixel terminal, Space Mono para legibilidad técnica -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=VT323&display=swap" rel="stylesheet">
+	</head>
+	<body class="relative bg-grid-pattern scroll-container-y">
+		
+		<!-- Resplandor CRT de fondo -->
+		<div class="absolute inset-0 crt-glow"></div>
+		
+		<!-- Cabecera estilo grid de 1px (está fuera de la grilla de snapping para ser fija y no saltar) -->
+		<header class="border-b border-brand-border bg-brand-gray/50 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center">
+			<div class="max-w-7xl w-full mx-auto px-6 flex justify-between items-center text-xs">
+				<div class="flex items-center space-x-1 font-mono">
+					<span class="text-brand-amber glow-amber text-base font-bold">[H]</span>
+					<span class="text-brand-cyan glow-cyan text-base font-bold">vmd</span>
+					<span class="text-gray-500 text-xs px-1">/</span>
+					<span class="text-white font-bold tracking-wider font-display text-base">Matías Herrada</span>
+				</div>
+				<nav class="hidden md:flex space-x-6 text-gray-400 font-mono text-[11px]">
+					<a href="#about" class="hover:text-brand-cyan transition-colors">~/sobre-mi</a>
+					<a href="#maintree" class="hover:text-brand-cyan transition-colors">~/maintree-ai</a>
+					<a href="#services" class="hover:text-brand-cyan transition-colors">~/servicios</a>
+					<a href="#projects" class="hover:text-brand-cyan transition-colors">~/repositorios</a>
+					<a href="https://hvmd.dev" class="hover:text-brand-amber transition-colors">~/agencia-B2B</a>
+				</nav>
+				<div>
+					<a href="#contact" class="border border-brand-cyan/40 hover:border-brand-cyan text-brand-cyan px-3 py-1 transition-all text-xs font-display tracking-widest uppercase">
+						$ connect --now
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<!-- Contenedor del contenido principal de la terminal -->
+		<div class="pt-[60px]">
+			
+			<!-- SECCIÓN 1: Hero (Alineada con scroll snap) -->
+			<main class="max-w-7xl w-full mx-auto px-6 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 scroll-section-snap" id="about">
+				<div class="lg:col-span-6 flex flex-col justify-center space-y-5">
+					<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-2.5 py-0.5 self-start font-mono text-[9px] uppercase tracking-widest text-brand-amber">
+						<span class="h-1.5 w-1.5 rounded-full bg-brand-amber inline-block animate-pulse"></span>
+						<span>AI-Ready Systems Engineering</span>
+					</div>
+					
+					<h1 class="text-5xl md:text-6xl lg:text-[44px] font-display text-white leading-none tracking-wider crt-text">
+						SOFTWARE ENGINEER: TRADUCIENDO PROBLEMAS COMPLEJOS EN CÓDIGO <span class="text-brand-cyan glow-cyan">EFICIENTE</span>
+					</h1>
+					
+					<p class="text-xs md:text-sm text-gray-400 max-w-xl leading-relaxed">
+						Diseño arquitecturas limpias y multi-tenant. Conecto infraestructura industrial y bases de datos relacionales con agentes autónomos y LLMs para optimizar procesos reales.
+					</p>
+					
+					<!-- Badge de Tecnologías Llamativo -->
+					<div class="flex flex-wrap gap-2 pt-2 text-[10px] font-mono">
+						{techStack.map((tech, index) => (
+							<div class="animate-float" style={`animation-delay: ${index * 0.15}s`}>
+								<span class={`border border-brand-border bg-brand-gray/25 px-2 py-1 rounded-sm tech-badge-hover transition-all cursor-default block ${tech.color}`}>
+									{tech.name}
+								</span>
+							</div>
+						))}
+					</div>
+					
+					<div class="flex flex-col sm:flex-row gap-3 pt-2 font-display text-lg md:text-xl tracking-widest">
+						<a href="#maintree" class="bg-brand-cyan hover:bg-brand-cyan/80 text-brand-dark font-bold px-5 py-2 flex items-center justify-center space-x-2 transition-all border border-brand-cyan">
+							<span>$ GO TO DEMO</span>
+							<span>→</span>
+						</a>
+						<a href="https://hvmd.dev" target="_blank" class="border border-brand-border hover:border-gray-500 hover:text-white text-gray-400 px-5 py-2 flex items-center justify-center transition-all">
+							<span>EXPLORAR AGENCIA B2B</span>
+						</a>
+					</div>
+				</div>
+
+				<!-- Columna Derecha: Consola Interactiva Compacta -->
+				<div class="lg:col-span-6 flex flex-col justify-center">
+					<div class="border border-brand-border bg-brand-gray/40 rounded-sm font-mono text-xs overflow-hidden shadow-2xl">
+						<div class="border-b border-brand-border bg-brand-gray px-3 py-2 flex justify-between items-center text-gray-500 text-[9px]">
+							<span class="flex items-center space-x-1.5">
+								<span class="text-brand-cyan font-bold">USER:</span> 
+								<span class="text-gray-300">cemadev</span>
+								<span class="text-gray-600">|</span>
+								<span class="text-brand-amber font-bold">STATUS:</span>
+								<span class="text-brand-cyan animate-pulse">ACTIVE_SESSION</span>
+							</span>
+							<div class="flex space-x-1 font-display">
+								<span class="w-2 h-2 rounded-full bg-red-950/40 border border-red-900/60 inline-block"></span>
+								<span class="w-2 h-2 rounded-full bg-yellow-950/40 border border-yellow-900/60 inline-block"></span>
+								<span class="w-2 h-2 rounded-full bg-green-950/40 border border-green-900/60 inline-block"></span>
+							</div>
+						</div>
+						<div class="p-4 md:p-5 space-y-3 text-[9.5px] md:text-[10px] leading-relaxed overflow-x-auto text-gray-400">
+							<div class="flex items-center space-x-2 border-b border-brand-border/20 pb-1.5">
+								<span class="text-brand-amber font-bold">$</span>
+								<span class="text-white font-bold">cat maintree-predictive-agent.js</span>
+							</div>
+							<pre class="text-gray-300 font-mono">{codeSnippet}</pre>
+							<div class="border-t border-brand-border/20 pt-1.5 flex items-center space-x-2 text-brand-cyan text-[9px]">
+								<span class="animate-pulse">●</span>
+								<span>Agent initialized. Telemetry pipeline active.</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</main>
+
+			<!-- SECCIÓN 2: Demo Funcional de Maintree (Alineada con scroll snap) -->
+			<section class="border-y border-brand-border bg-brand-gray/20 py-16 relative z-10 scroll-section-snap" id="maintree">
+				<div class="max-w-7xl mx-auto px-6 space-y-8">
+					<div class="max-w-3xl space-y-3">
+						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-cyan">
+							<span>Demo Funcional</span>
+						</div>
+						<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
+							MAINTREE CMMS: OPTIMIZACIÓN INDUSTRIAL ASISTIDA POR IA
+						</h2>
+						<p class="text-xs md:text-sm text-gray-400 leading-relaxed">
+							Reemplazamos registros manuales, planillas de excel e ineficiencias logísticas por un sistema centralizado en la nube. Con medion en tiempo real de metricas de producción y mantenimiento como tambien OEE, tiempos muertos y paradas de planta.
+						</p>
+					</div>
+
+					<!-- Contenedor del Video / Demo Animada -->
+					<div class="border border-brand-border bg-brand-dark overflow-hidden rounded-sm relative group aspect-video max-w-4xl mx-auto shadow-2xl">
+						<div class="absolute top-3 left-3 z-10 bg-brand-gray/80 backdrop-blur-sm border border-brand-border px-2.5 py-0.5 font-mono text-[9px] flex items-center space-x-2 text-white">
+							<span class="h-1.5 w-1.5 rounded-full bg-brand-cyan inline-block animate-ping"></span>
+							<span>LIVE DEMO LOOP</span>
+						</div>
+						
+						<video 
+							class="w-full h-full object-cover opacity-80"
+							autoplay 
+							muted 
+							loop 
+							playsinline
+							poster="/poster-placeholder.png"
+						>
+							<source src="/videos/maintree-demo.mp4" type="video/mp4" />
+							<div class="absolute inset-0 flex flex-col justify-center items-center p-8 text-center bg-brand-gray/10">
+								<span class="text-brand-cyan font-display text-4xl mb-3 font-bold animate-pulse">&lt; Terminal AI /&gt;</span>
+								<p class="max-w-md text-[10px] text-gray-500 font-mono">Simulando demostración interactiva de procesamiento de fallas industriales vía RAG (Vector DB) y LLM Agents.</p>
+							</div>
+						</video>
+					</div>
+				</div>
+			</section>
+
+			<!-- SECCIÓN 2.5: Servicios (Alineada con scroll snap) -->
+			<section class="border-b border-brand-border bg-brand-gray/10 py-16 relative z-10 scroll-section-snap flex flex-col justify-center" id="services">
+				<div class="max-w-7xl w-full mx-auto px-6 space-y-8">
+					<div class="max-w-3xl space-y-3">
+						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-cyan">
+							<span>Servicios de Ingeniería</span>
+						</div>
+						<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
+							SOLUCIONES DIGITALES A MEDIDA
+						</h2>
+						<p class="text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl">
+							No solo escribo código: resuelvo ineficiencias de negocio y construyo productos escalables con foco en la arquitectura y el rendimiento.
+						</p>
+					</div>
+
+					<!-- Panel de Control de Servicios Interactivo -->
+					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-4">
+						<!-- Selector de Servicios (Columna Izquierda) -->
+						<div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+							<div class="space-y-3" id="service-selectors">
+								{services.map((service, idx) => (
+									<button 
+										data-service-id={service.id}
+										class={`w-full text-left border border-brand-border bg-brand-gray/30 hover:border-brand-cyan hover:bg-brand-gray/50 transition-all p-4 rounded-sm flex items-center justify-between group font-mono cursor-pointer service-btn ${idx === 0 ? 'border-brand-cyan bg-brand-gray/60 ring-1 ring-brand-cyan/20' : ''}`}
+									>
+										<div class="space-y-1">
+											<div class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Módulo 0{idx + 1}</div>
+											<div class="text-sm font-bold text-white group-hover:text-brand-cyan transition-colors">{service.title.split(' & ')[0]}</div>
+											<div class="text-[10px] text-brand-cyan/70 font-mono font-bold">$ {service.cmd}</div>
+										</div>
+										<span class="text-brand-cyan opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all">→</span>
+									</button>
+								))}
+							</div>
+							
+							<!-- Caja informativa de procesos en terminal -->
+							<div class="border border-brand-border bg-brand-dark/50 p-4 rounded-sm font-mono text-[10px] space-y-2 text-gray-500">
+								<div class="flex items-center space-x-2">
+									<span class="h-2 w-2 rounded-full bg-brand-cyan inline-block animate-pulse"></span>
+									<span class="text-gray-400">PIPELINE STATUS: ACTIVE</span>
+								</div>
+								<p class="leading-relaxed">
+									Seleccioná un módulo para visualizar las especificaciones técnicas del servicio, el stack sugerido y la simulación de salida del sistema.
+								</p>
+							</div>
+						</div>
+
+						<!-- Detalle del Servicio Seleccionado (Columna Derecha) -->
+						<div class="lg:col-span-7 border border-brand-border bg-brand-gray/40 rounded-sm font-mono text-xs flex flex-col justify-between overflow-hidden shadow-2xl relative min-h-[400px]">
+							<!-- Cabecera de Ventana -->
+							<div class="border-b border-brand-border bg-brand-gray px-4 py-2.5 flex justify-between items-center text-[9px] text-gray-500">
+								<span class="flex items-center space-x-2">
+									<span class="text-brand-cyan font-bold">TERMINAL:</span>
+									<span id="terminal-title" class="text-gray-300">saas_engine_bootstrap.sh</span>
+								</span>
+								<div class="flex items-center space-x-3">
+									<span class="text-[8px] border border-brand-cyan/30 px-1 py-0.5 text-brand-cyan rounded-xs font-bold uppercase tracking-widest animate-pulse" id="terminal-status">STATUS: ACTIVE</span>
+									<div class="flex space-x-1.5">
+										<span class="w-1.5 h-1.5 rounded-full bg-red-950/60 border border-red-900/60 inline-block"></span>
+										<span class="w-1.5 h-1.5 rounded-full bg-yellow-950/60 border border-yellow-900/60 inline-block"></span>
+										<span class="w-1.5 h-1.5 rounded-full bg-green-950/60 border border-green-900/60 inline-block"></span>
+									</div>
+								</div>
+							</div>
+
+							<!-- Contenido Principal -->
+							<div class="p-6 space-y-6 flex-grow flex flex-col justify-between">
+								<!-- Descripción y Características -->
+								<div class="space-y-4" id="service-details">
+									<div id="service-info" class="space-y-4 transition-all duration-300">
+										<h3 class="text-lg text-white font-bold tracking-wide crt-text">{services[0].title}</h3>
+										<p class="text-xs text-gray-400 leading-relaxed">
+											{services[0].shortDesc}
+										</p>
+										
+										<!-- Tecnologías sugeridas -->
+										<div class="space-y-1.5">
+											<div class="text-[9px] text-brand-cyan uppercase tracking-wider font-bold">Stack Recomendado:</div>
+											<div class="flex flex-wrap gap-1.5">
+												{services[0].techs.map((tech) => (
+													<span class="border border-brand-border bg-brand-gray/50 px-2 py-0.5 text-[9px] text-gray-300 rounded-sm">{tech}</span>
+												))}
+											</div>
+										</div>
+
+										<!-- Specs/Features -->
+										<div class="space-y-1.5">
+											<div class="text-[9px] text-brand-amber uppercase tracking-wider font-bold">Características Clave:</div>
+											<ul class="space-y-1 text-gray-400 text-[11px] list-none pl-0">
+												{services[0].features.map((feat) => (
+													<li class="flex items-start space-x-2">
+														<span class="text-brand-cyan select-none">›</span>
+														<span>{feat}</span>
+													</li>
+												))}
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- Simulación de Salida de Terminal -->
+								<div class="border-t border-brand-border/30 pt-4 mt-4 space-y-2">
+									<div class="text-[9px] text-gray-500 uppercase tracking-wider font-bold font-mono">Consola de Salida:</div>
+									<div class="bg-brand-dark/80 p-3 rounded-sm font-mono text-[9px] text-gray-400 leading-relaxed overflow-x-auto min-h-[90px]">
+										<pre id="terminal-output" class="text-brand-cyan/80 whitespace-pre">{services[0].codeOutput}</pre>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- SECCIÓN 3: Proyectos de GitHub + Footer (Alineada con scroll snap) -->
+			<section class="border-b border-brand-border bg-brand-gray/10 py-16 relative z-10 scroll-section-snap flex flex-col justify-between" id="projects">
+				<div class="max-w-7xl w-full mx-auto px-6 space-y-8 flex-grow flex flex-col justify-center">
+					<div class="max-w-3xl space-y-3">
+						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-amber">
+							<span>GitHub Portfolio</span>
+						</div>
+						<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
+							PROYECTOS DESTACADOS / REPOSITORIOS
+						</h2>
+						<p class="text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl">
+							Desarrollos abiertos y librerías clave que implementan arquitecturas distribuidas, optimización de recursos y pipelines de datos.
+						</p>
+					</div>
+
+					<!-- Grid de Tarjetas de GitHub -->
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+						{githubProjects.map((project) => (
+							<article class="border border-brand-border bg-brand-gray/30 hover:border-brand-cyan hover:bg-brand-gray/50 transition-all duration-300 flex flex-col justify-between rounded-sm shadow-lg group">
+								<!-- Header de Ventana -->
+								<div class="border-b border-brand-border bg-brand-gray/60 px-4 py-2 flex justify-between items-center text-[10px] font-mono text-gray-500">
+									<span class="flex items-center space-x-1.5 text-gray-400">
+										<span>🗀</span>
+										<span class="group-hover:text-brand-cyan transition-colors">{project.name}</span>
+									</span>
+									<div class="flex space-x-4">
+										<span>★ {project.stars}</span>
+										<span>🔀 {project.forks}</span>
+									</div>
+								</div>
+								
+								<!-- Contenido -->
+								<div class="p-5 flex-grow space-y-4 font-mono text-xs">
+									<p class="text-gray-400 text-[11px] leading-relaxed">
+										{project.description}
+									</p>
+									
+									<div class="flex items-center space-x-2">
+										<span class={`h-2.5 w-2.5 rounded-full ${project.langColor} inline-block`}></span>
+										<span class="text-gray-500 text-[10px]">{project.language}</span>
+									</div>
+								</div>
+								
+								<!-- Footer de la Ventana con comando git clone -->
+								<div class="border-t border-brand-border/40 bg-brand-dark px-4 py-3 text-[10px] font-mono flex items-center justify-between text-gray-500">
+									<span class="text-brand-cyan/70">$ git clone {project.name}</span>
+									<a href={project.url} target="_blank" class="hover:text-brand-cyan text-gray-400 font-display text-sm tracking-wider transition-colors">
+										[EXPLORE →]
+									</a>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+
+				<!-- Footer Minimalista (dentro del snap de Proyectos para no quedar flotante o huérfano) -->
+				<footer class="py-6 font-mono text-xs w-full max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-gray-500 border-t border-brand-border/20 mt-8">
+					<div>
+						<span>© 2026 [hvmd.dev] Solutions</span>
+					</div>
+					<div class="flex space-x-6 text-[11px]">
+						<a href="https://github.com" target="_blank" class="hover:text-brand-cyan">GitHub</a>
+						<a href="https://linkedin.com" target="_blank" class="hover:text-brand-cyan">LinkedIn</a>
+						<a href="mailto:hola@hvmd.dev" class="hover:text-brand-amber">hola@hvmd.dev</a>
+					</div>
+				</footer>
+			</section>
+		</div>
+
+		<script is:inline define:vars={{ services }}>
+			// Elementos del selector y terminal
+			const buttons = document.querySelectorAll('.service-btn');
+			const titleElement = document.getElementById('terminal-title');
+			const statusElement = document.getElementById('terminal-status');
+			const infoContainer = document.getElementById('service-info');
+			const outputElement = document.getElementById('terminal-output');
+
+			buttons.forEach(btn => {
+				btn.addEventListener('click', () => {
+					const id = btn.getAttribute('data-service-id');
+					const service = services.find(s => s.id === id);
+
+					if (!service) return;
+
+					// Actualizar estados visuales de botones
+					buttons.forEach(b => {
+						b.classList.remove('border-brand-cyan', 'bg-brand-gray/60', 'ring-1', 'ring-brand-cyan/20');
+					});
+					btn.classList.add('border-brand-cyan', 'bg-brand-gray/60', 'ring-1', 'ring-brand-cyan/20');
+
+					// Animación de fade-out e inyección de datos en el detalle
+					infoContainer.style.opacity = '0';
+					infoContainer.style.transform = 'translateY(4px)';
+
+					setTimeout(() => {
+						// Títulos y estados
+						titleElement.textContent = `${service.id}_engine_bootstrap.sh`;
+						statusElement.textContent = `STATUS: ${service.status}`;
+						
+						// Inyectar HTML
+						infoContainer.innerHTML = `
+							<h3 class="text-lg text-white font-bold tracking-wide crt-text">${service.title}</h3>
+							<p class="text-xs text-gray-400 leading-relaxed">${service.shortDesc}</p>
+							
+							<div class="space-y-1.5">
+								<div class="text-[9px] text-brand-cyan uppercase tracking-wider font-bold">Stack Recomendado:</div>
+								<div class="flex flex-wrap gap-1.5">
+									${service.techs.map(tech => `
+										<span class="border border-brand-border bg-brand-gray/50 px-2 py-0.5 text-[9px] text-gray-300 rounded-sm">${tech}</span>
+									`).join('')}
+								</div>
+							</div>
+
+							<div class="space-y-1.5">
+								<div class="text-[9px] text-brand-amber uppercase tracking-wider font-bold">Características Clave:</div>
+								<ul class="space-y-1 text-gray-400 text-[11px] list-none pl-0">
+									${service.features.map(feat => `
+										<li class="flex items-start space-x-2">
+											<span class="text-brand-cyan select-none">›</span>
+											<span>${feat}</span>
+										</li>
+									`).join('')}
+								</ul>
+							</div>
+						`;
+
+						// Inyectar salida simulada en consola
+						outputElement.textContent = service.codeOutput;
+
+						// Animación fade-in
+						infoContainer.style.opacity = '1';
+						infoContainer.style.transform = 'translateY(0)';
+					}, 200);
+				});
+			});
+		</script>
+	</body>
+</html>

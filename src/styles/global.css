@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #08080a;
+  --color-brand-gray: #121214;
+  --color-brand-border: #26262a;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-amber: #f59e0b;
+
+  /* VT323 para títulos y botones (look pixel retro) */
+  --font-display: "VT323", monospace;
+  /* Space Mono para cuerpo de texto y lecturas */
+  --font-sans: "Space Mono", monospace;
+  --font-mono: "Space Mono", monospace;
+}
+
+/* Reglas de diseño personalizadas */
+.grid-cell-border {
+  border: 1px solid var(--color-brand-border);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.glow-amber {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+/* Simulación de scanlines para look terminal CRT en títulos */
+.crt-text {
+  position: relative;
+  letter-spacing: 0.05em;
+}
+
+/* Patrón de cuadrícula de fondo retro (Grid Pattern) */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(38, 38, 42, 0.75) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 38, 42, 0.75) 1px, transparent 1px);
+}
+
+/* Efecto de resplandor radial CRT en el fondo (fijo en la pantalla para look de monitor) */
+.crt-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Animaciones de micro-interacciones */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Hover interactivo mejorado para badges de tecnologías (Aislado para evitar colisiones de transform) */
+.tech-badge-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tech-badge-hover:hover {
+  border-color: var(--color-brand-cyan) !important;
+  background-color: rgba(6, 182, 212, 0.12) !important;
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+  color: #ffffff !important;
+}
+
+/* CSS Scroll Snapping (Solo física y dimensiones, sin interferir en el display) */
+.scroll-container-y {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+  /* Ajuste para el header sticky */
+}
+
+.scroll-section-snap {
+  scroll-snap-align: start;
+  min-height: calc(100vh - 60px);
+}

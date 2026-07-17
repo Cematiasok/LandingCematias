@@ -1,0 +1,5 @@
+# vacío
+
+allowBuilds:
+  esbuild: true
+  sharp: true
