@@ -127,6 +127,14 @@ const services = [
 [OK] Production deployment succeeded.`
   }
 ];
+
+// Variables de SEO y Metadatos para producción
+const seo = {
+  title: "[hvmd.dev] - Arquitectura de Software & IA",
+  description: "Desarrollo de software a medida, SaaS multi-tenant y agentes de Inteligencia Artificial para optimizar procesos industriales, logísticos y de mantenimiento.",
+  canonicalURL: new URL(Astro.url.pathname, 'https://hvmd.dev').toString(),
+  image: new URL('/og-image.png', 'https://hvmd.dev').toString(),
+};
 ---
 
 <html lang="es" class="bg-brand-dark text-gray-300 antialiased font-sans scroll-smooth overflow-hidden">
@@ -135,7 +143,25 @@ const services = [
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>[hvmd.dev] - Arquitectura de Software & IA</title>
+		
+		<!-- Metaetiquetas Básicas de SEO -->
+		<title>{seo.title}</title>
+		<meta name="description" content={seo.description} />
+		<link rel="canonical" href={seo.canonicalURL} />
+
+		<!-- Open Graph / Facebook (Cómo se ve al compartir en redes) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={seo.canonicalURL} />
+		<meta property="og:title" content={seo.title} />
+		<meta property="og:description" content={seo.description} />
+		<meta property="og:image" content={seo.image} />
+
+		<!-- Twitter Cards (Especificidad para X/Twitter) -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={seo.canonicalURL} />
+		<meta property="twitter:title" content={seo.title} />
+		<meta property="twitter:description" content={seo.description} />
+		<meta property="twitter:image" content={seo.image} />
 		
 		<!-- Google Fonts: VT323 para estética pixel terminal, Space Mono para legibilidad técnica -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
