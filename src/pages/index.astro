@@ -23,34 +23,43 @@ agent.on('anomaly_detected', async (log) => {
   console.log(\`[SYS] Order Dispatched for Asset #\${log.machineId}\`);
 });`;
 
-// Array de proyectos de GitHub - Fácilmente editable para futuras iteraciones
+// Array de proyectos de GitHub reales de @Cematiasok
 const githubProjects = [
   {
-    name: "maintree-core",
-    description: "Core del CMMS industrial en la nube. API multi-tenant construida con Java (Spring Boot) y SQL para gestión de activos y mantenimiento.",
-    stars: 124,
-    forks: 19,
+    name: "Maintree",
+    description: "Plataforma de gestión de activos y mantenimiento industrial CMMS desarrollada en Java.",
+    stars: 1,
+    forks: 0,
     language: "Java",
     langColor: "bg-orange-500",
-    url: "https://github.com/hvmd/maintree-core"
+    url: "https://github.com/Cematiasok/Maintree"
   },
   {
-    name: "hvmd-ai-agents",
-    description: "Framework en Python para agentes autónomos B2B. Clasifica y asigna incidentes industriales conectando con LLMs y Vector DBs.",
-    stars: 98,
-    forks: 12,
+    name: "maintreeApp",
+    description: "Cliente y aplicación móvil para la gestión operativa e interacción con el sistema Maintree.",
+    stars: 1,
+    forks: 0,
+    language: "Java",
+    langColor: "bg-amber-500",
+    url: "https://github.com/Cematiasok/maintreeApp"
+  },
+  {
+    name: "-LinguaLens",
+    description: "Herramienta de lupa traductora y procesamiento de texto desarrollada en Python.",
+    stars: 0,
+    forks: 0,
     language: "Python",
     langColor: "bg-blue-500",
-    url: "https://github.com/hvmd/hvmd-ai-agents"
+    url: "https://github.com/Cematiasok/-LinguaLens"
   },
   {
-    name: "fleet-manager",
-    description: "Plataforma de logística y trazabilidad de transporte en tiempo real, estructurada con PHP Vanilla y base de datos MongoDB.",
-    stars: 76,
-    forks: 8,
-    language: "PHP",
-    langColor: "bg-indigo-500",
-    url: "https://github.com/hvmd/fleet-manager"
+    name: "LandingCematias",
+    description: "Landing page profesional construida con Astro, Tailwind CSS, SEO dinámico y cabeceras de seguridad HTTP.",
+    stars: 0,
+    forks: 0,
+    language: "Astro",
+    langColor: "bg-purple-500",
+    url: "https://github.com/Cematiasok/LandingCematias"
   }
 ];
 
@@ -137,7 +146,7 @@ const seo = {
 };
 ---
 
-<html lang="es" class="bg-brand-dark text-gray-300 antialiased font-sans scroll-smooth overflow-hidden">
+<html lang="es" class="bg-brand-dark text-gray-300 antialiased font-sans scroll-smooth overflow-x-hidden">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -186,7 +195,7 @@ const seo = {
 					<a href="https://hvmd.dev" class="hover:text-brand-amber transition-colors">~/agencia-B2B</a>
 				</nav>
 				<div>
-					<a href="#contact" class="border border-brand-cyan/40 hover:border-brand-cyan text-brand-cyan px-3 py-1 transition-all text-xs font-display tracking-widest uppercase">
+					<a href="mailto:cemadev01@gmail.com" class="border border-brand-cyan/40 hover:border-brand-cyan text-brand-cyan px-3 py-1 transition-all text-xs font-display tracking-widest uppercase">
 						$ connect --now
 					</a>
 				</div>
@@ -266,37 +275,38 @@ const seo = {
 				</div>
 			</main>
 
-			<!-- SECCIÓN 2: Demo Funcional de Maintree (Alineada con scroll snap) -->
-			<section class="border-y border-brand-border bg-brand-gray/20 py-16 relative z-10 scroll-section-snap" id="maintree">
-				<div class="max-w-7xl mx-auto px-6 space-y-8">
-					<div class="max-w-3xl space-y-3">
+			<!-- SECCIÓN 2: Demo Funcional de Maintree (Alineada con scroll snap simétrico) -->
+			<section class="border-y border-brand-border bg-brand-gray/20 py-4 md:py-6 relative z-10 scroll-section-snap flex flex-col justify-center items-center" id="maintree">
+				<div class="max-w-7xl w-full mx-auto px-6 space-y-4 text-center flex flex-col items-center">
+					<div class="max-w-3xl space-y-2 flex flex-col items-center">
 						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-cyan">
 							<span>Demo Funcional</span>
 						</div>
-						<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
+						<h2 class="text-2xl md:text-3xl font-display text-white tracking-wider crt-text">
 							MAINTREE CMMS: OPTIMIZACIÓN INDUSTRIAL ASISTIDA POR IA
 						</h2>
-						<p class="text-xs md:text-sm text-gray-400 leading-relaxed">
-							Reemplazamos registros manuales, planillas de excel e ineficiencias logísticas por un sistema centralizado en la nube. Con medion en tiempo real de metricas de producción y mantenimiento como tambien OEE, tiempos muertos y paradas de planta.
+						<p class="text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl mx-auto">
+							Reemplazamos registros manuales, planillas de excel e ineficiencias logísticas por un sistema centralizado en la nube con medición OEE en tiempo real.
 						</p>
 					</div>
 
-					<!-- Contenedor del Video / Demo Animada -->
-					<div class="border border-brand-border bg-brand-dark overflow-hidden rounded-sm relative group aspect-video max-w-4xl mx-auto shadow-2xl">
-						<div class="absolute top-3 left-3 z-10 bg-brand-gray/80 backdrop-blur-sm border border-brand-border px-2.5 py-0.5 font-mono text-[9px] flex items-center space-x-2 text-white">
+					<!-- Contenedor del Video / Demo Animada (100% Responsivo) -->
+					<div class="border border-brand-border bg-brand-dark overflow-hidden rounded-sm relative group w-full max-w-4xl mx-auto shadow-2xl">
+						<div class="absolute top-2.5 left-2.5 z-10 bg-brand-gray/80 backdrop-blur-sm border border-brand-border px-2 py-0.5 font-mono text-[9px] flex items-center space-x-2 text-white">
 							<span class="h-1.5 w-1.5 rounded-full bg-brand-cyan inline-block animate-ping"></span>
 							<span>LIVE DEMO LOOP</span>
 						</div>
 						
 						<video 
-							class="w-full h-full object-cover opacity-80"
+							class="w-full h-auto opacity-90 rounded block"
 							autoplay 
 							muted 
+							preload="metadata"
 							loop 
 							playsinline
-							poster="/poster-placeholder.png"
+							poster="/assets/img/maintree.webp"
 						>
-							<source src="/videos/maintree-demo.mp4" type="video/mp4" />
+							<source src="/videos/mi-video.mp4" type="video/mp4" />
 							<div class="absolute inset-0 flex flex-col justify-center items-center p-8 text-center bg-brand-gray/10">
 								<span class="text-brand-cyan font-display text-4xl mb-3 font-bold animate-pulse">&lt; Terminal AI /&gt;</span>
 								<p class="max-w-md text-[10px] text-gray-500 font-mono">Simulando demostración interactiva de procesamiento de fallas industriales vía RAG (Vector DB) y LLM Agents.</p>
@@ -306,9 +316,9 @@ const seo = {
 				</div>
 			</section>
 
-			<!-- SECCIÓN 2.5: Servicios (Alineada con scroll snap) -->
-			<section class="border-b border-brand-border bg-brand-gray/10 py-16 relative z-10 scroll-section-snap flex flex-col justify-center" id="services">
-				<div class="max-w-7xl w-full mx-auto px-6 space-y-8">
+			<!-- SECCIÓN 2.5: Servicios (Alineada con scroll snap simétrico) -->
+			<section class="border-b border-brand-border bg-brand-gray/10 py-4 md:py-6 relative z-10 scroll-section-snap flex flex-col justify-center items-center" id="services">
+				<div class="max-w-7xl w-full mx-auto px-6 space-y-6">
 					<div class="max-w-3xl space-y-3">
 						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-cyan">
 							<span>Servicios de Ingeniería</span>
@@ -419,23 +429,29 @@ const seo = {
 				</div>
 			</section>
 
-			<!-- SECCIÓN 3: Proyectos de GitHub + Footer (Alineada con scroll snap) -->
-			<section class="border-b border-brand-border bg-brand-gray/10 py-16 relative z-10 scroll-section-snap flex flex-col justify-between" id="projects">
+			<!-- SECCIÓN 3: Proyectos de GitHub + Footer (Alineada con scroll snap simétrico) -->
+			<section class="border-b border-brand-border bg-brand-gray/10 py-4 md:py-6 relative z-10 scroll-section-snap flex flex-col justify-between items-center" id="projects">
 				<div class="max-w-7xl w-full mx-auto px-6 space-y-8 flex-grow flex flex-col justify-center">
-					<div class="max-w-3xl space-y-3">
-						<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-amber">
-							<span>GitHub Portfolio</span>
+					<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+						<div class="max-w-3xl space-y-3">
+							<div class="inline-flex items-center space-x-2 border border-brand-border bg-brand-gray/30 px-3 py-0.5 font-mono text-[9px] uppercase tracking-widest text-brand-amber">
+								<span>GitHub Portfolio</span>
+							</div>
+							<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
+								PROYECTOS DESTACADOS / REPOSITORIOS
+							</h2>
+							<p class="text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl">
+								Desarrollos abiertos y librerías clave que implementan arquitecturas distribuidas, optimización de recursos y pipelines de datos.
+							</p>
 						</div>
-						<h2 class="text-3xl md:text-4xl font-display text-white tracking-wider crt-text">
-							PROYECTOS DESTACADOS / REPOSITORIOS
-						</h2>
-						<p class="text-xs md:text-sm text-gray-400 leading-relaxed max-w-2xl">
-							Desarrollos abiertos y librerías clave que implementan arquitecturas distribuidas, optimización de recursos y pipelines de datos.
-						</p>
+						<a href="https://github.com/Cematiasok" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 border border-brand-cyan/40 bg-brand-cyan/10 hover:bg-brand-cyan/20 text-brand-cyan px-4 py-2 font-mono text-xs tracking-wider transition-all duration-300 group rounded-sm shadow-md self-start sm:self-auto">
+							<span>@Cematiasok</span>
+							<span class="group-hover:translate-x-1 transition-transform">↗</span>
+						</a>
 					</div>
 
 					<!-- Grid de Tarjetas de GitHub -->
-					<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
 						{githubProjects.map((project) => (
 							<article class="border border-brand-border bg-brand-gray/30 hover:border-brand-cyan hover:bg-brand-gray/50 transition-all duration-300 flex flex-col justify-between rounded-sm shadow-lg group">
 								<!-- Header de Ventana -->
@@ -465,7 +481,7 @@ const seo = {
 								<!-- Footer de la Ventana con comando git clone -->
 								<div class="border-t border-brand-border/40 bg-brand-dark px-4 py-3 text-[10px] font-mono flex items-center justify-between text-gray-500">
 									<span class="text-brand-cyan/70">$ git clone {project.name}</span>
-									<a href={project.url} target="_blank" class="hover:text-brand-cyan text-gray-400 font-display text-sm tracking-wider transition-colors">
+									<a href={project.url} target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan text-gray-400 font-display text-sm tracking-wider transition-colors">
 										[EXPLORE →]
 									</a>
 								</div>
@@ -480,9 +496,9 @@ const seo = {
 						<span>© 2026 [hvmd.dev] Solutions</span>
 					</div>
 					<div class="flex space-x-6 text-[11px]">
-						<a href="https://github.com" target="_blank" class="hover:text-brand-cyan">GitHub</a>
-						<a href="https://linkedin.com" target="_blank" class="hover:text-brand-cyan">LinkedIn</a>
-						<a href="mailto:hola@hvmd.dev" class="hover:text-brand-amber">hola@hvmd.dev</a>
+						<a href="https://github.com/Cematiasok" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">GitHub</a>
+						<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">LinkedIn</a>
+						<a href="mailto:cemadev01@gmail.com" class="hover:text-brand-amber transition-colors">cemadev01@gmail.com</a>
 					</div>
 				</footer>
 			</section>

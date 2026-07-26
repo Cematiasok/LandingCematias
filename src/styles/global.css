@@ -85,17 +85,17 @@
   color: #ffffff !important;
 }
 
-/* CSS Scroll Snapping (Solo física y dimensiones, sin interferir en el display) */
+/* CSS Scroll Snapping Simétrico */
 .scroll-container-y {
   scroll-snap-type: y mandatory;
-  overflow-y: scroll;
+  overflow-y: auto;
   height: 100vh;
   scroll-behavior: smooth;
   scroll-padding-top: 60px;
-  /* Ajuste para el header sticky */
 }
 
 .scroll-section-snap {
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   min-height: calc(100vh - 60px);
 }
