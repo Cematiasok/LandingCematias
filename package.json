@@ -9,7 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+    
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -18,5 +22,10 @@
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^6.4.6",
     "tailwindcss": "^4.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@playwright/test": "^1.62.0",
+    "typescript": "^5.9.3"
   }
 }
